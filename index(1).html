@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b10">
+<meta name="description" content="NOVA-API par MINI DEV : catalogue, API Gemini et espace personnel.">
+<title>NOVA-API — MINI DEV</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b10;--panel:#171720;--line:#302d3a;--gold:#f2c45b;--text:#f7f5fb;--muted:#aaa6b4;--green:#79d6a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#282039,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;background:var(--gold);color:#17130a;font-weight:800}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.danger{background:#572d35;color:#ffe5e5}.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;background:#0b0b10ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}.nav{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:21px;font-weight:950;letter-spacing:1px}.brand span,.hero h1 span{color:var(--gold)}nav{display:flex;gap:18px;color:var(--muted);font-size:14px}
+.hero{padding:65px 0 45px;display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.06;margin:12px 0}.muted,p{color:var(--muted)}.actions,.toolbar,.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hero-card,.panel,.endpoint{background:linear-gradient(145deg,#211e2b,var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px}.online{color:var(--green);font-size:13px}.big{font-size:42px;font-weight:900;margin:10px 0 0}section{padding:30px 0 50px}.head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.head h2{margin:0;font-size:27px}.head p{margin:5px 0 0;font-size:14px}
+.field{width:100%;padding:12px;background:#0e0e14;border:1px solid var(--line);border-radius:9px;color:var(--text);outline:none}.field:focus{border-color:var(--gold)}.search{flex:1;min-width:170px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.endpoint{padding:16px}.top{display:flex;justify-content:space-between;gap:10px}.method{font-size:11px;font-weight:900;color:var(--gold);background:#343044;padding:4px 8px;border-radius:6px}.path{font-family:monospace;color:#e6d9b9;overflow-wrap:anywhere}.endpoint p{font-size:13px}.empty{grid-column:1/-1;padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}.status{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--gold);font-size:13px}.hidden{display:none!important}.tabs{display:flex;gap:8px;margin-bottom:14px}.api-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line);flex-wrap:wrap}.api-row small{display:block;color:var(--muted);overflow-wrap:anywhere}.api-row strong{display:block}
+.gemini-box{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#101017}.gemini-box textarea{resize:vertical;min-height:90px}.gemini-result{margin-top:12px;padding:12px;border-radius:9px;background:#0b0b10;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:var(--text)}.url-card{margin-top:18px}.url-card .path{padding:12px;background:#0e0e14;border:1px solid var(--line);border-radius:9px;margin:12px 0}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}nav{gap:10px;font-size:12px}.head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">NOVA<span>-API</span></a>
+<nav><a href="#catalogue">Catalogue</a><a href="#gemini">Gemini API</a><a href="#espace">Mon espace</a><a href="/admin.html">Administration</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">La plateforme API de MINI DEV</div>
+<h1>Découvre. Teste.<br><span>Construis.</span></h1>
+<p>NOVA-API rassemble des endpoints faciles à consulter et à tester. Explore le catalogue public ou connecte-toi pour enregistrer et gérer tes propres API.</p>
+<div class="actions"><a href="#catalogue"><button>Explorer le catalogue</button></a><a href="#espace"><button class="secondary">Mon espace API</button></a></div></div>
+<div class="hero-card"><div class="online" id="serviceStatus">● Vérification du service…</div><div class="big" id="endpointCount">—</div><div class="muted">Endpoints disponibles</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="muted">Créé par</div><strong id="creator">MINI DEV</strong><p id="serviceDescription">Une plateforme pour découvrir et tester des API.</p><small class="muted" id="version"></small></div>
+</section>
+
+<section id="catalogue">
+<div class="head"><div><div class="eyebrow">Explorer</div><h2>Catalogue des API</h2><p>Les endpoints publics disponibles sur NOVA-API.</p></div><button class="secondary" id="refresh">Actualiser</button></div>
+<div class="toolbar"><input class="field search" id="search" placeholder="Rechercher un endpoint, une catégorie…"><select class="field" id="category" style="max-width:210px"><option value="">Toutes les catégories</option></select></div>
+<div class="grid" id="endpoints"><div class="empty">Chargement du catalogue…</div></div>
+<p class="status" id="catalogStatus"></p>
+</section>
+
+<section id="gemini">
+<div class="head"><div><div class="eyebrow">API publique</div><h2>Gemini AI API</h2><p>Consulte et copie l’adresse de ton endpoint Gemini.</p></div><span class="online">● Endpoint disponible</span></div>
+<article class="endpoint url-card">
+<div class="top"><span class="method">POST</span><small class="online">GEMINI API</small></div>
+<h3>Gemini AI</h3><p>Endpoint direct de l’API Gemini hébergée sur Vercel.</p>
+<div class="path" id="geminiPublicUrl">https://gemini-api-yaha-camille-kyo30s-projects.vercel.app/api/gemini</div>
+<div class="actions"><button id="copyGeminiUrl">Copier l’URL</button><a href="https://gemini-api-yaha-camille-kyo30s-projects.vercel.app/api/gemini" target="_blank" rel="noopener"><button class="secondary">Ouvrir l’endpoint</button></a></div>
+<p class="status" id="geminiCopyStatus"></p>
+<p class="muted">Remarque : l’URL est publique, mais l’utilisation de la méthode POST peut nécessiter un jeton d’authentification. Ne partage jamais tes clés secrètes.</p>
+</article>
+</section>
+
+<section id="espace">
+<div class="head"><div><div class="eyebrow">Espace personnel</div><h2>Gère tes propres API</h2><p>Connecte-toi pour sauvegarder tes endpoints et gérer tes clés en privé.</p></div></div>
+<div class="panel" id="authPanel">
+<div class="tabs"><button id="loginTab">Connexion</button><button class="secondary" id="signupTab">Créer un compte</button></div>
+<div class="form-grid">
+<div class="full"><label for="email">Adresse e-mail</label><input class="field" id="email" type="email" autocomplete="email" placeholder="nom@exemple.com"></div>
+<div class="full"><label for="password">Mot de passe</label><input class="field" id="password" type="password" autocomplete="current-password"></div>
+</div>
+<div class="form-actions"><button id="authSubmit">Se connecter</button></div><p class="status" id="authStatus"></p>
+</div>
+<div class="panel hidden" id="accountPanel">
+<div class="api-row" style="border:0"><div><strong id="who"></strong><small>Ton espace personnel</small></div><button class="secondary" id="logout">Déconnexion</button></div>
+<h3>Enregistrer une API</h3>
+<div class="form-grid">
+<div><label for="apiName">Nom de l’API</label><input class="field" id="apiName" placeholder="Mon API"></div>
+<div><label for="method">Méthode HTTP</label><select class="field" id="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></div>
+<div class="full"><label for="description">Description</label><input class="field" id="description" placeholder="À quoi sert cette API ?"></div>
+<div class="full"><label for="baseUrl">URL de base (HTTPS)</label><input class="field" id="baseUrl" placeholder="https://api.exemple.com"></div>
+<div class="full"><label for="endpointPath">Chemin de l’endpoint</label><input class="field" id="endpointPath" value="/"></div>
+<div><label for="authType">Authentification</label><select class="field" id="authType"><option value="none">Aucune</option><option value="bearer">Bearer token</option><option value="api_key">Clé API (x-api-key)</option></select></div>
+<div><label for="secret">Clé ou jeton privé</label><input class="field" id="secret" type="password" autocomplete="off" placeholder="Clé privée"></div>
+</div>
+<div class="form-actions"><button id="save">Enregistrer mon API</button></div><p class="status" id="saveStatus"></p>
+<h3>Mes API enregistrées</h3><div id="myApis"><p class="muted">Chargement…</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> MINI DEV · NOVA-API</div></footer>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const $ = id => document.getElementById(id);
+let supabase = null, session = null, mode = "login", items = [];
+const status = (id, message) => { $(id).textContent = message; };
+
+async function init(){
+  $("year").textContent = new Date().getFullYear();
+  $("copyGeminiUrl").onclick = async () => {
+    const url = $("geminiPublicUrl").textContent.trim();
+    try { await navigator.clipboard.writeText(url); status("geminiCopyStatus","URL copiée avec succès !"); }
+    catch { status("geminiCopyStatus","Copie impossible. Sélectionne l’URL manuellement."); }
+  };
+  try {
+    const [configResponse, settingsResponse] = await Promise.all([fetch("/account/config"),fetch("/set")]);
+    const config = await configResponse.json(), settings = await settingsResponse.json();
+    if(config.supabaseUrl && config.publishableKey){
+      supabase = createClient(config.supabaseUrl,config.publishableKey);
+      const current = await supabase.auth.getSession(); session = current.data.session;
+      supabase.auth.onAuthStateChange((_event,nextSession)=>{session=nextSession;renderAuth();if(session)loadMine();});
+    }
+    $("creator").textContent=settings.operator||"MINI DEV";
+    $("serviceDescription").textContent=settings.description||"Une plateforme pour découvrir et tester des API.";
+    $("version").textContent=settings.version?"Version "+settings.version:"";
+    await loadEndpoints(); renderAuth(); if(session) await loadMine();
+  } catch(error){status("catalogStatus","Chargement impossible : "+error.message);$("serviceStatus").textContent="● Service à vérifier";}
+}
+async function loadEndpoints(){
+  const response=await fetch("/endpoints"),data=await response.json();
+  if(!response.ok||!data.success) throw Error(data.error||"Catalogue indisponible");
+  items=Array.isArray(data.endpoints)?data.endpoints:[];
+  $("endpointCount").textContent=items.length;$("serviceStatus").textContent="● Service en ligne";
+  const select=$("category");select.replaceChildren(new Option("Toutes les catégories",""));
+  [...new Set(items.map(x=>x.category||"Autre"))].sort().forEach(c=>select.add(new Option(c,c)));
+  renderEndpoints();
+}
+function renderEndpoints(){
+  const query=$("search").value.toLowerCase().trim(),category=$("category").value,root=$("endpoints");root.replaceChildren();
+  const found=items.filter(item=>(!category||item.category===category)&&[item.name,item.description,item.path,item.category].join(" ").toLowerCase().includes(query));
+  if(!found.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Aucun endpoint trouvé.";root.append(empty);return;}
+  found.forEach(item=>{
+    const card=document.createElement("article");card.className="endpoint";
+    const top=document.createElement("div");top.className="top";
+    const method=document.createElement("span");method.className="method";method.textContent=(item.method||["GET"]).join(" / ");
+    const cat=document.createElement("small");cat.className="muted";cat.textContent=item.category||"Autre";top.append(method,cat);
+    const name=document.createElement("h3");name.textContent=item.name||"Endpoint";
+    const path=document.createElement("div");path.className="path";path.textContent=item.path||"/";
+    const desc=document.createElement("p");desc.textContent=item.description||"Aucune description.";
+    const copy=document.createElement("button");copy.className="secondary";copy.textContent="Copier le chemin";
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(item.path||"/");copy.textContent="Copié !";}catch{status("catalogStatus","Copie indisponible sur cet appareil.");}};
+    card.append(top,name,path,desc,copy);
+    if(item.path==="/ai"&&(item.method||[]).includes("POST")){
+      const tester=document.createElement("div");tester.className="gemini-box";
+      const label=document.createElement("label");label.textContent="Discute avec Gemini";
+      const prompt=document.createElement("textarea");prompt.className="field";prompt.rows=4;prompt.placeholder="Écris ton message à Gemini…";
+      const send=document.createElement("button");send.textContent="Envoyer à Gemini";send.style.marginTop="10px";
+      const result=document.createElement("div");result.className="gemini-result";result.textContent="La réponse de Gemini apparaîtra ici.";
+      send.onclick=async()=>{
+        const message=prompt.value.trim();if(!message){result.textContent="Écris un message d’abord.";return;}
+        send.disabled=true;result.textContent="Gemini réfléchit…";
+        try{
+          const response=await fetch("/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:message})});
+          const raw=await response.text();let data;try{data=JSON.parse(raw);}catch{data=raw;}
+          if(!response.ok){const msg=typeof data==="object"?data.error||JSON.stringify(data):data;throw Error(msg||"Erreur API");}
+          result.textContent=typeof data==="string"?data:(data.response||data.text||data.answer||data.message||JSON.stringify(data,null,2));
+        }catch(error){result.textContent="Erreur de connexion : "+error.message;}finally{send.disabled=false;}
+      };
+      tester.append(label,prompt,send,result);card.append(tester);
+    }
+    root.append(card);
+  });
+}
+$("search").oninput=renderEndpoints;$("category").onchange=renderEndpoints;
+$("refresh").onclick=()=>loadEndpoints().catch(error=>status("catalogStatus",error.message));
+function renderAuth(){
+  $("authPanel").classList.toggle("hidden",!!session);$("accountPanel").classList.toggle("hidden",!session);
+  if(session)$("who").textContent=session.user.email||"Compte connecté";
+}
+function setMode(value){
+  mode=value;$("loginTab").className=value==="login"?"":"secondary";$("signupTab").className=value==="signup"?"":"secondary";
+  $("authSubmit").textContent=value==="login"?"Se connecter":"Créer mon compte";status("authStatus","");
+}
+$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
+$("authSubmit").onclick=async()=>{
+  if(!supabase){status("authStatus","Service de compte indisponible.");return;}
+  const email=$("email").value.trim(),password=$("password").value;
+  if(!email||!password){status("authStatus","Entre ton e-mail et ton mot de passe.");return;}
+  $("authSubmit").disabled=true;
+  try{
+    if(mode==="login"){
+      const r=await supabase.auth.signInWithPassword({email,password});if(r.error)throw r.error;
+      session=r.data.session;renderAuth();await loadMine();
+    }else{
+      const r=await supabase.auth.signUp({email,password});if(r.error)throw r.error;
+      if(r.data.session){session=r.data.session;renderAuth();await loadMine();}
+      else status("authStatus","Compte créé. Vérifie tes e-mails pour confirmer ton inscription.");
+    }
+  }catch(error){status("authStatus",error.message);}finally{$("authSubmit").disabled=false;}
+};
+async function request(url,options={}){
+  if(!session)throw Error("Connecte-toi d’abord.");
+  const response=await fetch(url,{...options,headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token,...(options.headers||{})}});
+  const data=await response.json();if(!response.ok||data.success===false)throw Error(data.error||"Erreur.");return data;
+}
+async function loadMine(){
+  const root=$("myApis");root.textContent="Chargement…";
+  try{
+    const data=await request("/account/apis");root.replaceChildren();
+    if(!data.apis||!data.apis.length){root.textContent="Tu n’as pas encore enregistré d’API.";return;}
+    data.apis.forEach(api=>{
+      const row=document.createElement("div");row.className="api-row";
+      const info=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("small");
+      title.textContent=api.name;meta.textContent=api.http_method+" · "+api.base_url+api.endpoint_path;info.append(title,meta);
+      const actions=document.createElement("div"),test=document.createElement("button"),del=document.createElement("button");
+      test.textContent="Tester";del.textContent="Supprimer";del.className="danger";
+      test.onclick=async()=>{
+        test.disabled=true;
+        try{const result=await request("/account/apis/"+encodeURIComponent(api.id)+"/test",{method:"POST",body:JSON.stringify({body:{}})});
+          alert("Résultat HTTP "+result.status+"\n\n"+String(result.response||"").slice(0,4500));
+        }catch(error){alert(error.message);}finally{test.disabled=false;}
+      };
+      del.onclick=async()=>{
+        if(!confirm("Supprimer cette API ?"))return;
+        try{await request("/account/apis/"+encodeURIComponent(api.id),{method:"DELETE"});await loadMine();}catch(error){alert(error.message);}
+      };
+      actions.append(test,del);row.append(info,actions);root.append(row);
+    });
+  }catch(error){root.textContent=error.message;}
+}
+$("save").onclick=async()=>{
+  const payload={name:$("apiName").value.trim(),description:$("description").value.trim(),baseUrl:$("baseUrl").value.trim(),endpointPath:$("endpointPath").value.trim()||"/",method:$("method").value,authType:$("authType").value,secret:$("secret").value};
+  $("save").disabled=true;
+  try{
+    await request("/account/apis",{method:"POST",body:JSON.stringify(payload)});
+    $("secret").value="";$("apiName").value="";$("description").value="";
+    status("saveStatus","API enregistrée dans ton espace privé.");await loadMine();
+  }catch(error){status("saveStatus",error.message);}finally{$("save").disabled=false;}
+};
+$("logout").onclick=async()=>{
+  if(supabase)await supabase.auth.signOut();session=null;renderAuth();$("myApis").replaceChildren();
+};
+init();
+</script>
+</body>
+</html>
