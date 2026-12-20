@@ -14,4 +14,4 @@ Pour utiliser une image hébergée dans le dépôt, remplace les deux URL de l'i
 - Certains serveurs bloquent les requêtes navigateur avec CORS.
 
 ## Important
-Ce paquet contient une nouvelle page d'accueil MINI DEV. Il ne contient pas encore le code backend ni les endpoints de Chaldea-API.
+Ce paquet contient une nouvelle page d'accueil MINI DEV. contient le code backend et les endpoints de Chaldea-API.
