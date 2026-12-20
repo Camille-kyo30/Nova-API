@@ -1,0 +1,3 @@
+NOTICE
+
+Ce paquet contient du code de démarrage NOVA-API personnalisé. Il ne contient pas le code source complet de Chaldea-API. Si tu ajoutes des fichiers issus du dépôt original, conserve son fichier LICENSE original, ses avis de copyright et ses crédits. N’utilise pas ce fichier de notice comme remplacement de la licence originale.
