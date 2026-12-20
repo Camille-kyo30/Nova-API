@@ -17,7 +17,7 @@ async function onStart({ req, res }) {
     });
   }
 
-  const token = process.env.GEMINI_APP_API_TOKEN;
+  const token = process.env.GEMINI_API_KEY;
 
   if (!token) {
     return res.status(503).json({
