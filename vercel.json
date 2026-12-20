@@ -2,14 +2,7 @@
 {
   "functions": {
     "index.js": {
-      "includeFiles": [
-        "index.html",
-        "admin.html",
-        "api/**/*.js",
-        "setup/**/*",
-        "account.js",
-        "admin.js"
-      ]
+      "includeFiles": "{index.html,admin.html,api/**/*.js,setup/**/*,account.js,admin.js}"
     }
   }
 }
