@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><title>Administration — MINI DEV</title>
+<style>
+:root{--bg:#09090d;--panel:#15141c;--line:#302b39;--gold:#f4c45b;--muted:#aaa6b3;--white:#faf8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,Arial,sans-serif}
+main{width:min(1000px,92%);margin:35px auto}h1,h2{color:var(--gold)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+input{background:#09090d;border:1px solid var(--line);border-radius:8px;color:white;padding:12px;font:inherit;width:100%;margin:7px 0}
+button{border:1px solid var(--gold);background:var(--gold);color:#17120a;padding:10px 14px;border-radius:8px;font-weight:800;cursor:pointer;margin:5px}
+button.secondary{background:transparent;color:white;border-color:var(--line)}
+small,.muted{color:var(--muted)}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:13px 0;flex-wrap:wrap}
+.item small{display:block;overflow-wrap:anywhere}.hidden{display:none!important}.status{color:var(--gold);font-size:14px;white-space:pre-wrap}
+</style>
+</head>
+<body><main>
+<p class="muted">MINI DEV · NOVA-API</p><h1>Administration du site</h1>
+<div class="panel" id="loginPanel">
+<h2>Connexion administrateur</h2>
+<p class="muted">Connecte-toi avec le compte autorisé à administrer NOVA-API.</p>
+<input id="email" type="email" autocomplete="username" placeholder="Adresse e-mail">
+<input id="password" type="password" autocomplete="current-password" placeholder="Mot de passe">
+<button id="login">Se connecter</button><p class="status" id="loginStatus"></p>
+</div>
+<div class="panel hidden" id="adminPanel">
+<div class="item"><div><h2>Centre d'administration</h2><p id="adminEmail" class="muted"></p></div><button class="secondary" id="logout">Déconnexion</button></div>
+<h2>Comptes utilisateurs</h2><div id="users">Chargement…</div>
+<h2>API enregistrées</h2><div id="apis">Chargement…</div>
+<p class="status" id="status"></p>
+</div>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const config = await (await fetch("/account/config")).json();
+const supabase = createClient(config.supabaseUrl, config.publishableKey);
+const $ = id => document.getElementById(id);
+let session = null;
+async function request(path, options={}) {
+  if (!session) throw new Error("Connecte-toi.");
+  const response = await fetch(path, {...options, headers:{
+    "Content-Type":"application/json", Authorization:"Bearer "+session.access_token, ...(options.headers||{})
+  }});
+  const data = await response.json();
+  if (!response.ok || data.success === false) throw new Error(data.error || "Erreur.");
+  return data;
+}
+async function checkAdmin() {
+  if (!session) return;
+  try {
+    const data = await request("/admin-api/status");
+    $("loginPanel").classList.add("hidden"); $("adminPanel").classList.remove("hidden");
+    $("adminEmail").textContent = data.email + " · " + data.role;
+    await Promise.all([loadUsers(),loadApis()]);
+  } catch (e) {
+    $("adminPanel").classList.add("hidden"); $("loginPanel").classList.remove("hidden");
+    $("loginStatus").textContent = e.message;
+  }
+}
+$("login").addEventListener("click", async () => {
+  $("login").disabled = true;
+  try {
+    const {data,error}=await supabase.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error) throw error;
+    session=data.session; await checkAdmin();
+  } catch(e) { $("loginStatus").textContent=e.message; }
+  finally { $("login").disabled=false; }
+});
+$("logout").addEventListener("click", async () => {
+  await supabase.auth.signOut(); session=null;
+  $("adminPanel").classList.add("hidden"); $("loginPanel").classList.remove("hidden");
+});
+supabase.auth.onAuthStateChange((_event,next)=>{session=next;if(session)checkAdmin();});
+async function loadUsers() {
+  const root=$("users"); root.textContent="Chargement…";
+  try {
+    const data=await request("/admin-api/users"); root.replaceChildren();
+    if(!data.users.length){root.textContent="Aucun utilisateur.";return;}
+    data.users.forEach(user=>{
+      const item=document.createElement("div");item.className="item";
+      const info=document.createElement("div");
+      const title=document.createElement("strong");title.textContent=user.email||"(sans e-mail)";
+      const meta=document.createElement("small");meta.textContent="Créé le "+new Date(user.created_at).toLocaleDateString("fr-FR")+" · Dernière connexion : "+(user.last_sign_in_at?new Date(user.last_sign_in_at).toLocaleDateString("fr-FR"):"jamais");
+      const banned=!!(user.banned_until&&new Date(user.banned_until)>new Date());
+      const state=document.createElement("small");state.textContent=banned?"Compte suspendu":"Compte actif";
+      info.append(title,meta,state);
+      const btn=document.createElement("button");btn.className=banned?"":"secondary";btn.textContent=banned?"Réactiver":"Suspendre";
+      btn.disabled=user.id===session.user.id;
+      btn.addEventListener("click",async()=>{
+        if(!confirm((banned?"Réactiver":"Suspendre")+" le compte "+user.email+" ?"))return;
+        try{await request("/admin-api/users/"+encodeURIComponent(user.id)+"/"+(banned?"restore":"suspend"),{method:"POST",body:"{}"});await loadUsers();}
+        catch(e){$("status").textContent=e.message;}
+      });
+      item.append(info,btn);root.append(item);
+    });
+  } catch(e){root.textContent=e.message;}
+}
+async function loadApis() {
+  const root=$("apis");root.textContent="Chargement…";
+  try {
+    const data=await request("/admin-api/apis");root.replaceChildren();
+    if(!data.apis.length){root.textContent="Aucune API enregistrée.";return;}
+    data.apis.forEach(api=>{
+      const item=document.createElement("div");item.className="item";
+      const info=document.createElement("div");
+      const title=document.createElement("strong");title.textContent=api.name;
+      const meta=document.createElement("small");meta.textContent=api.http_method+" · "+api.base_url+api.endpoint_path;
+      const owner=document.createElement("small");owner.textContent="Utilisateur : "+api.user_id;
+      info.append(title,meta,owner);
+      const btn=document.createElement("button");btn.className="secondary";btn.textContent="Supprimer";
+      btn.addEventListener("click",async()=>{
+        if(!confirm("Supprimer définitivement l’API « "+api.name+" » ?"))return;
+        try{await request("/admin-api/apis/"+encodeURIComponent(api.id),{method:"DELETE"});await loadApis();}
+        catch(e){$("status").textContent=e.message;}
+      });
+      item.append(info,btn);root.append(item);
+    });
+  } catch(e){root.textContent=e.message;}
+}
+const {data}=await supabase.auth.getSession();session=data.session;if(session)await checkAdmin();
+</script>
+</body></html>
