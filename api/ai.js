@@ -28,7 +28,7 @@ async function onStart({ req, res }) {
 
   try {
     const response = await fetch(
-      "https://gemini-api-yaha-dpi9pw2lv-camille-kyo30s-projects.vercel.app/api/gemini",
+      "https://gemini-api-yaha-camille-kyo30s-projects.vercel.app/api/gemini",
       {
         method: "POST",
         headers: {
