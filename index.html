@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -7,71 +8,297 @@
 <title>MINI DEV — NOVA API</title>
 <style>
 :root{--bg:#09090d;--panel:#15141c;--line:#302b39;--gold:#f4c45b;--muted:#aaa6b3;--white:#faf8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#38270e 0,transparent 32%),var(--bg);color:var(--white);font-family:system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,92%);margin:auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px;color:var(--gold)}.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
-.hero{padding:75px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.tag{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:17px 0}h1 span{color:var(--gold)}.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid var(--gold);background:var(--gold);color:#17120a;padding:12px 18px;border-radius:9px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.btn.secondary{background:transparent;color:var(--white);border-color:var(--line)}
-.portrait{background:var(--panel);padding:13px;border:1px solid #69512a;border-radius:22px;box-shadow:0 20px 70px #0009;transform:rotate(1deg)}.portrait img{width:100%;aspect-ratio:4/4.2;object-fit:cover;display:block;border-radius:14px}.portrait strong{display:block;padding:14px 5px 3px;letter-spacing:2px;color:var(--gold)}
-section{padding:24px 0 65px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}.card,.tester{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}.card h3{margin:12px 0 7px}.card p,.hint{color:var(--muted);font-size:14px;line-height:1.6}.symbol{color:var(--gold);font-size:24px}.tester h2{margin:8px 0}.controls{display:flex;gap:9px;margin-top:17px}.controls input,.controls select{min-width:0;background:#09090d;border:1px solid var(--line);border-radius:8px;color:white;padding:12px}.controls input{flex:1}.result{white-space:pre-wrap;overflow:auto;background:#09090d;border:1px solid var(--line);border-radius:9px;padding:14px;min-height:100px;color:#c9e6bd;font:13px/1.5 monospace}.status{font-size:12px;color:var(--gold);margin:12px 0}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding:48px 0}.portrait{max-width:390px;margin:auto}.cards{grid-template-columns:1fr}nav{gap:10px;font-size:12px}nav a:nth-child(2){display:none}.controls{flex-wrap:wrap}.controls input{flex-basis:100%}h1{letter-spacing:-2px}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0,#38270e 0,transparent 32%),var(--bg);color:var(--white);font-family:system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,92%);margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
+.hero{padding:75px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.tag{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:17px 0}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#17120a;padding:12px 18px;border-radius:9px;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.secondary{background:transparent;color:var(--white);border-color:var(--line)}
+.portrait{background:var(--panel);padding:13px;border:1px solid #69512a;border-radius:22px;box-shadow:0 20px 70px #0009;transform:rotate(1deg)}
+.portrait img{width:100%;aspect-ratio:4/4.2;object-fit:cover;display:block;border-radius:14px}
+.portrait strong{display:block;padding:14px 5px 3px;letter-spacing:2px;color:var(--gold)}
+section{padding:24px 0 65px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.card,.tester{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}
+.card h3{margin:12px 0 7px}
+.card p,.hint{color:var(--muted);font-size:14px;line-height:1.6}
+.symbol{color:var(--gold);font-size:24px}
+.tester h2{margin:8px 0}
+.controls{display:flex;gap:9px;margin-top:17px}
+.controls input,.controls select,.tester textarea{min-width:0;background:#09090d;border:1px solid var(--line);border-radius:8px;color:white;padding:12px}
+.controls input{flex:1}
+.tester textarea{width:100%;min-height:125px;margin-top:12px;resize:vertical;font:13px/1.5 monospace}
+.result{white-space:pre-wrap;overflow:auto;background:#09090d;border:1px solid var(--line);border-radius:9px;padding:14px;min-height:100px;color:#c9e6bd;font:13px/1.5 monospace}
+.status{font-size:12px;color:var(--gold);margin:12px 0}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+@media(max-width:720px){
+.hero{grid-template-columns:1fr;padding:48px 0}
+.portrait{max-width:390px;margin:auto}
+.cards{grid-template-columns:1fr}
+nav{gap:10px;font-size:12px}
+nav a:nth-child(2){display:none}
+.controls{flex-wrap:wrap}
+.controls input{flex-basis:100%}
+h1{letter-spacing:-2px}
+}
 </style>
 </head>
 <body>
+
 <header class="wrap">
-<a class="brand" href="#"><img src="https://i.ibb.co/nND8rvDT/0d5bdb17b488.jpg" alt="MINI DEV"><span>MINI DEV</span></a>
-<nav><a href="#features">Fonctionnalités</a><a href="#catalog">Catalogue API</a><a href="#tester">Tester</a><a href="https://github.com/Camille-kyo30/Nova-API" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<a class="brand" href="#">
+<img src="https://i.ibb.co/nND8rvDT/0d5bdb17b488.jpg" alt="MINI DEV">
+<span>MINI DEV</span>
+</a>
+<nav>
+<a href="#features">Fonctionnalités</a>
+<a href="#catalog">Catalogue API</a>
+<a href="#tester">Tester</a>
+<a href="https://github.com/Camille-kyo30/Nova-API" target="_blank" rel="noopener">GitHub ↗</a>
+</nav>
 </header>
+
 <main>
 <div class="wrap hero">
-<div><div class="tag">Bienvenue dans mon univers</div><h1>Construis.<br><span>Teste.</span> Innove.</h1>
+<div>
+<div class="tag">Bienvenue dans mon univers</div>
+<h1>Construis.<br><span>Teste.</span> Innove.</h1>
 <p class="lead">Bienvenue chez MINI DEV. NOVA-API est ton espace pour découvrir les API, envoyer des requêtes HTTP et consulter les réponses directement dans ton navigateur.</p>
-<div class="buttons"><a class="btn" href="#tester">Tester une API</a><a class="btn secondary" href="#catalog">Explorer les API</a></div></div>
-<div class="portrait"><img src="https://i.ibb.co/nND8rvDT/0d5bdb17b488.jpg" alt="Photo officielle MINI DEV"><strong>MINI DEV · CREATE • CODE • BUILD</strong></div>
+<div class="buttons">
+<a class="btn" href="#tester">Tester une API</a>
+<a class="btn secondary" href="#catalog">Explorer les API</a>
 </div>
-<section class="wrap" id="features"><div class="tag">Espace développeur</div><h2>Tout commence ici.</h2>
-<div class="cards"><article class="card"><div class="symbol">⌘</div><h3>Explorer</h3><p>Découvre les points d'accès API disponibles sur le serveur.</p></article>
-<article class="card"><div class="symbol">⚡</div><h3>Tester</h3><p>Envoie une requête HTTP et observe le statut et la réponse.</p></article>
-<article class="card"><div class="symbol">{ }</div><h3>Développer</h3><p>Ajoute tes propres endpoints dans le dossier api/.</p></article></div></section>
-<section class="wrap" id="catalog"><div class="tag">Catalogue connecté</div><h2>API disponibles</h2><p class="hint" id="catalogStatus">Chargement des endpoints…</p><div class="cards" id="endpointList"></div></section>
-<section class="wrap" id="tester"><div class="tester"><div class="tag">Laboratoire NOVA</div><h2>Testeur d'API</h2><p class="hint">Choisis une API dans le catalogue ou entre une URL complète. Les appels vers un autre domaine peuvent être bloqués par CORS.</p>
-<div class="controls"><select id="method" aria-label="Méthode"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><input id="url" type="url" placeholder="https://api.example.com/endpoint" aria-label="URL de l'API"><button class="btn" id="send">Envoyer</button></div>
-<div class="status" id="status">En attente d'une requête.</div><pre class="result" id="result">La réponse apparaîtra ici.</pre></div></section>
+</div>
+<div class="portrait">
+<img src="https://i.ibb.co/nND8rvDT/0d5bdb17b488.jpg" alt="Photo officielle MINI DEV">
+<strong>MINI DEV · CREATE • CODE • BUILD</strong>
+</div>
+</div>
+
+<section class="wrap" id="features">
+<div class="tag">Espace développeur</div>
+<h2>Tout commence ici.</h2>
+<div class="cards">
+<article class="card">
+<div class="symbol">⌘</div>
+<h3>Explorer</h3>
+<p>Découvre les points d'accès API disponibles sur le serveur.</p>
+</article>
+<article class="card">
+<div class="symbol">⚡</div>
+<h3>Tester</h3>
+<p>Envoie une requête HTTP et observe le statut et la réponse.</p>
+</article>
+<article class="card">
+<div class="symbol">{ }</div>
+<h3>Développer</h3>
+<p>Ajoute tes propres endpoints dans le dossier api/.</p>
+</article>
+</div>
+</section>
+
+<section class="wrap" id="catalog">
+<div class="tag">Catalogue connecté</div>
+<h2>API disponibles</h2>
+<p class="hint" id="catalogStatus">Chargement des endpoints…</p>
+<div class="cards" id="endpointList"></div>
+</section>
+
+<section class="wrap" id="tester">
+<div class="tester">
+<div class="tag">Laboratoire NOVA</div>
+<h2>Testeur d'API</h2>
+<p class="hint">Choisis une API ou entre une URL complète. Pour les requêtes POST, PUT et PATCH, tu peux envoyer un contenu JSON.</p>
+
+<div class="controls">
+<select id="method" aria-label="Méthode">
+<option>GET</option>
+<option>POST</option>
+<option>PUT</option>
+<option>PATCH</option>
+<option>DELETE</option>
+</select>
+<input id="url" type="url" placeholder="https://api.example.com/endpoint" aria-label="URL de l'API">
+<button class="btn" id="send">Envoyer</button>
+</div>
+
+<label for="body" class="hint">Corps de la requête JSON :</label>
+<textarea id="body" spellcheck="false">{
+  "prompt": "Bonjour Gemini ! Présente-toi en une phrase."
+}</textarea>
+
+<div class="status" id="status">En attente d'une requête.</div>
+<pre class="result" id="result">La réponse apparaîtra ici.</pre>
+</div>
+</section>
 </main>
-<footer><div class="wrap">© <span id="year"></span> MINI DEV — NOVA-API</div></footer>
+
+<footer>
+<div class="wrap">© <span id="year"></span> MINI DEV — NOVA-API</div>
+</footer>
+
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
+
 const catalogStatus=document.getElementById("catalogStatus");
 const endpointList=document.getElementById("endpointList");
+const methodInput=document.getElementById("method");
+const urlInput=document.getElementById("url");
+const bodyInput=document.getElementById("body");
+const button=document.getElementById("send");
+const status=document.getElementById("status");
+const result=document.getElementById("result");
+
 async function loadEndpoints(){
  try{
-  const response=await fetch("/endpoints",{headers:{Accept:"application/json"}});
+  const response=await fetch("/endpoints",{
+   headers:{Accept:"application/json"}
+  });
+
   if(!response.ok)throw new Error("HTTP "+response.status);
+
   const data=await response.json();
-  if(!data.success||!Array.isArray(data.endpoints))throw new Error("Réponse du catalogue invalide");
+
+  if(!data.success||!Array.isArray(data.endpoints)){
+   throw new Error("Réponse du catalogue invalide");
+  }
+
   catalogStatus.textContent=data.count+" endpoint(s) chargé(s) depuis "+(data.service||"NOVA-API")+".";
   endpointList.replaceChildren();
-  if(!data.endpoints.length){const empty=document.createElement("article");empty.className="card";empty.innerHTML="<h3>Aucun endpoint</h3><p>Ajoute un fichier API dans le dossier api/.</p>";endpointList.appendChild(empty);return;}
-  for(const endpoint of data.endpoints){
-   const card=document.createElement("article");card.className="card";
-   const title=document.createElement("h3");title.textContent=endpoint.name||"API sans nom";
-   const desc=document.createElement("p");desc.textContent=endpoint.description||"Aucune description.";
-   const route=document.createElement("p");route.textContent=(Array.isArray(endpoint.method)?endpoint.method.join(", "):"GET")+" · "+endpoint.path;route.style.color="var(--gold)";route.style.overflowWrap="anywhere";
-   const use=document.createElement("button");use.className="btn";use.textContent="Tester cet endpoint";
-   use.addEventListener("click",()=>{document.getElementById("method").value=Array.isArray(endpoint.method)?endpoint.method[0]:"GET";document.getElementById("url").value=location.origin+endpoint.path;document.getElementById("tester").scrollIntoView({behavior:"smooth"});});
-   card.append(title,desc,route,use);endpointList.appendChild(card);
+
+  if(!data.endpoints.length){
+   const empty=document.createElement("article");
+   empty.className="card";
+   empty.innerHTML="<h3>Aucun endpoint</h3><p>Ajoute un fichier API dans le dossier api/.</p>";
+   endpointList.appendChild(empty);
+   return;
   }
+
+  for(const endpoint of data.endpoints){
+   const card=document.createElement("article");
+   card.className="card";
+
+   const title=document.createElement("h3");
+   title.textContent=endpoint.name||"API sans nom";
+
+   const desc=document.createElement("p");
+   desc.textContent=endpoint.description||"Aucune description.";
+
+   const route=document.createElement("p");
+   route.textContent=(Array.isArray(endpoint.method)?endpoint.method.join(", "):"GET")+" · "+endpoint.path;
+   route.style.color="var(--gold)";
+   route.style.overflowWrap="anywhere";
+
+   const use=document.createElement("button");
+   use.className="btn";
+   use.textContent="Tester cet endpoint";
+
+   use.addEventListener("click",()=>{
+    const selectedMethod=Array.isArray(endpoint.method)?endpoint.method[0]:"GET";
+
+    methodInput.value=selectedMethod;
+    urlInput.value=location.origin+endpoint.path;
+
+    if(endpoint.path==="/ai/ai"){
+     bodyInput.value=JSON.stringify({
+      prompt:"Bonjour Gemini ! Présente-toi en une phrase."
+     },null,2);
+    }else{
+     bodyInput.value="{}";
+    }
+
+    document.getElementById("tester").scrollIntoView({behavior:"smooth"});
+   });
+
+   card.append(title,desc,route,use);
+   endpointList.appendChild(card);
+  }
+
  }catch(error){
-  catalogStatus.textContent="Catalogue indisponible : "+error.message+". Le site doit être hébergé avec le serveur Node.js, pas uniquement avec GitHub Pages.";
-  const note=document.createElement("article");note.className="card";note.innerHTML="<h3>Serveur non connecté</h3><p>Le catalogue /endpoints nécessite le backend NOVA-API en fonctionnement.</p>";endpointList.replaceChildren(note);
+  catalogStatus.textContent="Catalogue indisponible : "+error.message+". Vérifie le serveur NOVA-API.";
+  const note=document.createElement("article");
+  note.className="card";
+  note.innerHTML="<h3>Serveur non connecté</h3><p>Le catalogue /endpoints nécessite le backend NOVA-API en fonctionnement.</p>";
+  endpointList.replaceChildren(note);
  }
 }
+
 loadEndpoints();
-const button=document.getElementById("send"),status=document.getElementById("status"),result=document.getElementById("result");
-button.addEventListener("click",async()=>{const url=document.getElementById("url").value.trim(),method=document.getElementById("method").value;
-if(!url){status.textContent="Entre une URL.";return}try{new URL(url)}catch{status.textContent="URL invalide.";return}
-button.disabled=true;button.textContent="Envoi…";status.textContent="Requête en cours…";result.textContent="";
-try{const response=await fetch(url,{method,headers:{Accept:"application/json"}});const body=await response.text();let output=body;try{output=JSON.stringify(JSON.parse(body),null,2)}catch{}status.textContent="HTTP "+response.status+" — "+response.statusText;result.textContent=output||"(Réponse vide)"}
-catch(error){status.textContent="Échec réseau ou blocage CORS.";result.textContent=String(error)}
-finally{button.disabled=false;button.textContent="Envoyer"}});
+
+button.addEventListener("click",async()=>{
+ const url=urlInput.value.trim();
+ const method=methodInput.value;
+
+ if(!url){
+  status.textContent="Entre une URL.";
+  return;
+ }
+
+ try{
+  new URL(url);
+ }catch{
+  status.textContent="URL invalide.";
+  return;
+ }
+
+ let requestBody;
+
+ if(["POST","PUT","PATCH"].includes(method)){
+  try{
+   requestBody=JSON.parse(bodyInput.value);
+  }catch{
+   status.textContent="JSON invalide. Vérifie le contenu.";
+   return;
+  }
+ }
+
+ button.disabled=true;
+ button.textContent="Envoi…";
+ status.textContent="Requête en cours…";
+ result.textContent="";
+
+ try{
+  const options={
+   method,
+   headers:{Accept:"application/json"}
+  };
+
+  if(["POST","PUT","PATCH"].includes(method)){
+   options.headers["Content-Type"]="application/json";
+   options.body=JSON.stringify(requestBody);
+  }
+
+  const response=await fetch(url,options);
+  const responseText=await response.text();
+
+  let output=responseText;
+
+  try{
+   output=JSON.stringify(JSON.parse(responseText),null,2);
+  }catch{}
+
+  status.textContent="HTTP "+response.status+" — "+response.statusText;
+  result.textContent=output||"(Réponse vide)";
+
+ }catch(error){
+  status.textContent="Échec réseau ou blocage CORS.";
+  result.textContent=String(error);
+ }finally{
+  button.disabled=false;
+  button.textContent="Envoyer";
+ }
+});
 </script>
 </body>
 </html>
